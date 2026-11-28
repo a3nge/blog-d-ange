@@ -481,6 +481,39 @@ del:async function(id){if(rem()){var r=await sf(SB.url+'/rest/v1/articles?id=eq.
 all:async function(){if(rem()){var r=await sf(SB.url+'/rest/v1/articles?select=*',{headers:sbH()});return r.json()}return loc()}};
 function setTok(j){AU.tok=j.access_token;AU.rt=j.refresh_token||AU.rt;try{sessionStorage.setItem('ange_tok',AU.tok);sessionStorage.setItem('ange_rt',AU.rt||'')}catch(e){}}
 async function sf(u,o){var r=await fetch(u,o);if(r.status===401&&AU.rt){try{var q=await fetch(SB.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:AU.rt})}),j=await q.json();if(q.ok&&j.access_token){setTok(j);o.headers.Authorization='Bearer '+j.access_token;r=await fetch(u,o)}}catch(e){}}return r}
+/* ===== Espace auteur v2 : éditeur visuel + interface ===== */
+var AX=[['capitalisme','Classe',['Bourgeois','Petit bourgeois','Prolétaire']],['patriarcat','Genre',['Homme','Femme','Non-binaire']],['patriarcat','Perception',['Perçu·e comme homme','Perçu·e comme femme','Perçu·e comme androgyne']],['patriarcat','Sexualité',['Hétéro','Gay','Lesbienne','Bi','Pan','Aro','Ace']],['patriarcat','Transidentité',['Cis','Trans']],['adultisme','Âge',['Enfant','Ado','Adulte','Personne âgée']],['specisme','Espèce',['Humain','Animal']],['racisme','Position',[]],['sanisme','Position',[]]];
+var LT=[['dom','Domination'],['ali','Alliance'],['ten','Tension'],['neu','Lien neutre']];
+var BLK=[['info','Information complémentaire'],['ouv','Ouverture'],['att','Attention'],['neu','Neutre']];
+var PRE=[['Or acide','#E3B505','#15120A','#B8A56A'],['Rose-rouge','#FF4D6D','#170B0F','#C28591'],['Orange brûlé','#FF7A1A','#160E08','#C29A78'],['Bleu électrique','#2F6BFF','#090D17','#7E92C4'],['Violet','#A66BFF','#100B17','#A592C4'],['Vert acide','#A3F020','#0D1307','#94B26A'],['Cyan','#22D3EE','#081217','#78A9B5'],['Turquoise','#2DD4A7','#08150F','#78B5A2'],['Bleu glacier','#8FB8FF','#0A1017','#8E9FBA'],['Magenta','#E64BD0','#170A15','#C28BB9'],['Indigo','#6B5BFF','#0C0B17','#9A94C4'],['Sable','#D9C7A0','#14110C','#A89F89'],['Brique','#E5484D','#170B0B','#C48A8A'],['Olive','#B5C942','#11130A','#A9B27A']];
+var NEU=[['Noir et blanc','#F2F2F2','#121212','#9A9A9A'],['Gris-bleu','#B8C4CC','#0E1215','#7F8C94'],['Gris chaud','#CFC8BD','#131211','#8F8A82']];
+
+/* ---------- briques d'interface ---------- */
+function xnav(on){return'<nav class="xn" aria-label="Espace auteur">'+[['','Articles','a'],['/categories','Catégories','c'],['/securite','Sécurité','s']].map(function(t){return'<a href="#/admin'+t[0]+'"'+(t[2]===on?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>'}).join('')+'<span class="sp"></span><a href="#/">Voir le site ↗</a>'+(rem()&&AU.tok?'<button type="button" id="lo" class="xlo">Se déconnecter</button>':'')+'</nav>'}
+function xbind(){bindAl();var lo=document.getElementById('lo');if(lo)lo.onclick=logout}
+function xpage(on,title,sub,body,cls){V.innerHTML=head()+'<main class="wr xw '+(cls||'')+'">'+xnav(on)+'<h1 class="xh">'+title+'</h1>'+(sub?'<p class="xs">'+sub+'</p>':'')+body+'</main>';xbind()}
+function mdl(t,node,ok,chk,wide){return new Promise(function(res){var o=document.createElement('div');o.className='xo';
+o.innerHTML='<div class="xd'+(wide?' wd':'')+'" role="dialog" aria-modal="true" aria-label="'+ea(t)+'"><h2>'+ea(t)+'</h2><div class="xdb"></div><div class="xde" role="alert"></div><div class="xdf"><button type="button" class="bt" data-n>Annuler</button><button type="button" class="bt pr" data-o>'+ea(ok||'OK')+'</button></div></div>';
+o.querySelector('.xdb').appendChild(node);document.body.appendChild(o);
+function close(v){document.removeEventListener('keydown',kd,true);o.remove();res(v)}
+function go(){var m=chk&&chk();if(m){o.querySelector('.xde').textContent=m;return}close(true)}
+function kd(e){if(e.key==='Escape'){e.preventDefault();close(false)}else if(e.key==='Enter'&&!wide&&e.target.tagName==='INPUT'){e.preventDefault();go()}}
+document.addEventListener('keydown',kd,true);
+o.onclick=function(e){if(e.target===o)close(false);var b=e.target.closest&&e.target.closest('button');if(b&&b.dataset.n!==undefined)close(false);if(b&&b.dataset.o!==undefined)go()};
+var f=o.querySelector('input,select,textarea');if(f)f.focus()})}
+function ask(t,F,ok){var n=document.createElement('div');n.className='xf';
+n.innerHTML=F.map(function(f,i){var id='ak'+i,h='';
+if(f.t==='select')h='<select id="'+id+'">'+f.o.map(function(o){return'<option value="'+ea(o[0])+'"'+(String(o[0])===String(f.v)?' selected':'')+'>'+ea(o[1])+'</option>'}).join('')+'</select>';
+else if(f.t==='area')h='<textarea id="'+id+'" rows="3" placeholder="'+ea(f.p||'')+'">'+ea(f.v||'')+'</textarea>';
+else if(f.t==='check')return'<label class="xck"><input type="checkbox" id="'+id+'"'+(f.v?' checked':'')+'> '+ea(f.l)+'</label>';
+else h='<input id="'+id+'" type="'+(f.t||'text')+'" value="'+ea(f.v==null?'':f.v)+'" placeholder="'+ea(f.p||'')+'">';
+return'<label class="xl" for="'+id+'">'+ea(f.l)+'</label>'+h+(f.h?'<div class="xhn">'+ea(f.h)+'</div>':'')}).join('');
+function get(){var r={};F.forEach(function(f,i){var e=n.querySelector('#ak'+i);r[f.k]=f.t==='check'?e.checked:e.value.trim()});return r}
+return mdl(t,n,ok,function(){var r=get();for(var i=0;i<F.length;i++){var f=F[i];if(f.req&&!r[f.k])return'Renseigne : '+f.l+'.';if(f.chk){var m=f.chk(r[f.k],r);if(m)return m}}return''}).then(function(v){return v?get():null})}
+function cfm(msg,ok){var n=document.createElement('p');n.className='xmsg';n.textContent=msg;return mdl('Confirmation',n,ok||'Confirmer')}
+function lnkOk(u){return/^(https?:\/\/|#\/)/.test(u)?'':'Le lien doit commencer par https://, http:// ou #/'}
+
+/* ---------- connexion ---------- */
 function aLogin(){theme(null);var g=function(i){return document.getElementById(i)};
 V.innerHTML=head()+'<main class="wr xw xlg"><div class="xc xlc"><div class="xl" style="margin-top:0">Espace auteur</div><h1 class="xh">Connexion</h1><p class="xs">Accès réservé à l\'auteur du blog.</p><form id="lf"><label class="xl" for="em">Adresse e-mail</label><input id="em" type="email" autocomplete="username" required><label class="xl" for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required><div id="cd" hidden><label class="xl" for="cod">Code de double authentification</label><input id="cod" inputmode="numeric" autocomplete="one-time-code" placeholder="6 chiffres"></div><div id="er" class="xer" role="alert"></div><button class="bt pr xfull">Se connecter</button></form></div><a href="#/" class="xback">← Retour au site</a></main>';bindAl();
 var fac=null,tmp=null;
