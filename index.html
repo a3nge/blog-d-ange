@@ -323,7 +323,7 @@ $('pv').onclick=function(){var p=!$('pw2').hidden;$('pw2').hidden=p;ed.hidden=!p
 if($('dl'))$('dl').onclick=async function(){if(confirm('Supprimer cet article ?')){try{await api('articles?id=eq.'+cur,{method:'DELETE'});location.hash='#/atelier'}catch(e){st.textContent=e.message}}}}
 var AU={tok:null,rt:null};try{AU.tok=sessionStorage.getItem('ange_tok')||null;AU.rt=sessionStorage.getItem('ange_rt')||null}catch(e){}
 function rem(){return !!(SB.url&&SB.key)}
-function sbH(x){var h={apikey:SB.key,Authorization:'Bearer '+(AU.tok||SB.key),'Content-Type':'application/json'};for(var k in x)h[k]=x[k];return h}
+function sbH(x){var h={apikey:SB.key,'Content-Type':'application/json'};if(AU.tok)h.Authorization='Bearer '+AU.tok;for(var k in x)h[k]=x[k];return h}
 function loc(){try{return JSON.parse(localStorage.getItem('ange_articles')||'[]')}catch(e){return[]}}
 function locSet(a){try{localStorage.setItem('ange_articles',JSON.stringify(a))}catch(e){alert('Le stockage local est plein.')}}
 function ea(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
@@ -459,7 +459,7 @@ try{await CS.save({slug:sl,nom:nom,parent:cur?(C[cur].d?'':PAR[cur]):par,ac:P[1]
 function route(){var p=(location.hash.slice(1)||'/').split('/').filter(Boolean);window.scrollTo(0,0);
 if(!p.length)home();else if(p[0]==='a')article(p[1]);else if(p[0]==='c')list(p[1]);else if(p[0]==='atelier')admin(p[1]);else if(p[0]==='recherche')search();else if(p[0]==='admin')adm(p);else if(C[p[0]])list(p[0]);else home()}
 async function load(){await loadCats();await load0();A.forEach(function(a){a.cats=(a.cats||[]).filter(function(z){return C[z]})})}
-async function load0(){if(SB.url&&SB.key){try{var r=await fetch(SB.url+'/rest/v1/articles?statut=eq.publie&select=*&order=date.desc',{headers:{apikey:SB.key,Authorization:'Bearer '+SB.key}});if(r.ok){A=await r.json();return}}catch(e){}}A=DEMO.concat(loc().filter(function(a){return a.statut==='publie'}))}
+async function load0(){if(SB.url&&SB.key){try{var r=await fetch(SB.url+'/rest/v1/articles?statut=eq.publie&select=*&order=date.desc',{headers:{apikey:SB.key}});if(r.ok){A=await r.json();return}}catch(e){}}A=DEMO.concat(loc().filter(function(a){return a.statut==='publie'}))}
 try{if(localStorage.getItem('al'))document.body.classList.add('al')}catch(e){}
 window.addEventListener('hashchange',route);
 load().then(route);
