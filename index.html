@@ -415,6 +415,7 @@ function nzTit(col){
   L.forEach(function(l){f+=nzTf('nz'+l[0],H,l[1],l[2]);R.style.setProperty('--n'+l[0],nzMix(nzHex(H,1,.6),1-l[1]))});
   s.insertAdjacentHTML('beforeend','<defs>'+f+'</defs>');
 }
+function tyFix(h){return String(h||'').replace(/<span class="po"[^>]*>[\s\S]*?<\/span>/g,'').replace(/(<span class="ty"[^>]*>)[^<]+(?=<\/span>)/g,'$1')}
 function theme(s){var c=C[s]||C.politique;R.style.removeProperty('--fl');nzSet(c.ac);R.style.setProperty('--ac',c.ac);R.style.setProperty('--fd',c.fd);R.style.setProperty('--t2',c.t2)}
 function rt(a){return Math.max(1,Math.round(a.corps.replace(/<[^>]+>/g,' ').split(/\s+/).length/200))}
 function fd(d){return new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}
@@ -442,7 +443,7 @@ q.oninput=go}
 function article(sl){var i=A.findIndex(function(a){return a.slug===sl});if(i<0)return home();var a=A[i];theme(a.cats[0]);
 var cols=a.cats.map(function(s){return C[s].ac});if(!cols.length)cols=['#F2F2F2'];var g=grad(cols);
 var pv=A[i+1],nx=A[i-1];
-V.innerHTML=head()+'<div class="ban">'+blobs(g)+'<div class="nz"></div><div class="fd"></div><h1 class="tt gt">'+a.titre+'</h1></div><main class="wr"><div style="margin:14px 0 4px">'+pills(a)+'</div><div class="mo" style="color:var(--t2)">'+fd(a.date)+' · '+rt(a)+' min de lecture</div><div id="som"></div><article class="cor">'+a.corps+'</article><nav class="nv">'+(pv?'<a href="#/a/'+pv.slug+'">← '+pv.titre+'</a>':'<span></span>')+(nx?'<a href="#/a/'+nx.slug+'" style="text-align:right">'+nx.titre+' →</a>':'')+'</nav></main>';
+V.innerHTML=head()+'<div class="ban">'+blobs(g)+'<div class="nz"></div><div class="fd"></div><h1 class="tt gt">'+a.titre+'</h1></div><main class="wr"><div style="margin:14px 0 4px">'+pills(a)+'</div><div class="mo" style="color:var(--t2)">'+fd(a.date)+' · '+rt(a)+' min de lecture</div><div id="som"></div><article class="cor">'+tyFix(a.corps)+'</article><nav class="nv">'+(pv?'<a href="#/a/'+pv.slug+'">← '+pv.titre+'</a>':'<span></span>')+(nx?'<a href="#/a/'+nx.slug+'" style="text-align:right">'+nx.titre+' →</a>':'')+'</nav></main>';
 bindAl();initCor()}
 function dr(e,t){if(e._r){e.children[0].style.filter='blur(0)';e.children[1].style.opacity=0;e.children[2].style.opacity=0;e.children[3].style.opacity=0;return}
 var al=document.body.classList.contains('al'),mx=e._i,mn=al?mx:mx*.4,b=mn+(mx-mn)*t;
@@ -639,7 +640,7 @@ var ALB={edit:'Modifier',del:'Supprimer',unw:'Retirer le flou',ar:'＋ Ligne',ac
 function xlab(e){try{var j=JSON.parse(e.getAttribute('data-json')||'{}');if(e.classList.contains('schema'))e.setAttribute('data-n',(j.profils||[]).map(function(p){return p.nom}).join(', '));else{var n=(j.ev||[]).length;e.setAttribute('data-n',n+' événement'+(n>1?'s':''))}}catch(x){}}
 function xprep(root){root.querySelectorAll('.schema,.frise').forEach(xlab);root.querySelectorAll('.schema,.frise,.math,.ty,.fn,.yw').forEach(function(e){e.setAttribute('contenteditable','false')});
 root.querySelectorAll('iframe').forEach(function(f){if(!f.closest('.yw')){var w=document.createElement('div');w.className='yw';w.setAttribute('contenteditable','false');f.replaceWith(w);w.appendChild(f)}})}
-function xnorm(h){var t=document.createElement('div');t.innerHTML=h||'';
+function xnorm(h){h=tyFix(h);var t=document.createElement('div');t.innerHTML=h||'';
 var has=Array.prototype.some.call(t.childNodes,function(n){return n.nodeType===1&&BLOCKS.test(n.tagName)});
 if(!has&&t.textContent.trim())t.innerHTML=h.split(/\n{2,}/).map(function(s){return s.trim()?'<p>'+s.trim().replace(/\n/g,'<br>')+'</p>':''}).join('');
 else{var out=document.createDocumentFragment(),run=null;Array.prototype.slice.call(t.childNodes).forEach(function(n){if(n.nodeType===1&&BLOCKS.test(n.tagName)){run=null;out.appendChild(n)}else{if(n.nodeType===3&&!n.textContent.trim()&&!run)return;if(!run){run=document.createElement('p');out.appendChild(run)}run.appendChild(n)}});t.innerHTML='';t.appendChild(out)}
