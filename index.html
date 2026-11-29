@@ -281,8 +281,14 @@ body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;op
 .xhv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;font-size:13px;color:var(--t2)}
 .xbar{position:sticky;bottom:0;z-index:15;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0;margin-top:16px;background:linear-gradient(transparent,var(--bg) 35%)}
 .xms{font-size:13px;color:var(--t2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* ===== Fluo à la règle ===== */
+.cor mark,.wy mark{--fc:color-mix(in srgb,color-mix(in srgb,var(--fl,var(--ac)) 70%,#fff) 55%,transparent);background:linear-gradient(177deg,transparent 12%,var(--fc) 12.5% 88%,transparent 88.5%);color:inherit;text-shadow:0 1px 2px #0007;padding:.1em .3em;margin:0 -.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.xmk{background:color-mix(in srgb,color-mix(in srgb,var(--fl,var(--ac)) 70%,#fff) 55%,transparent)!important;color:#fff!important}
+
 /* ===== Édition sur téléphone ===== */
 @media(max-width:700px){
+html{scroll-padding-top:76px}
+.xtw{top:0;padding:6px 0}
 .xw{padding-left:12px;padding-right:12px}
 .xw input,.xw select,.xw textarea,.xd input,.xd select,.xd textarea,.wy{font-size:16px}
 .xt{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px;padding:6px 8px}
@@ -354,7 +360,7 @@ function hx(h,s,l){s/=100;l/=100;var k=function(n){return(n+h/30)%12},a=s*Math.m
 function mid(a,b){var h1=h2r(a),h2=h2r(b),d=((h2-h1+540)%360)-180;return hx((h1+d/2+360)%360,100,58)}
 function grad(c){if(c.length<2)return[c[0],hx((h2r(c[0])+35)%360,100,58)];var o=[];c.forEach(function(x,i){o.push(x);if(c[i+1])o.push(mid(x,c[i+1]))});return o}
 function blobs(g){return g.map(function(c,i){return'<i class="bl" style="left:calc('+(i*100/(g.length-1))+'% - 65px);background:'+c+'"></i>'}).join('')}
-function theme(s){var c=C[s]||C.politique;R.style.setProperty('--ac',c.ac);R.style.setProperty('--fd',c.fd);R.style.setProperty('--t2',c.t2)}
+function theme(s){var c=C[s]||C.politique;R.style.removeProperty('--fl');R.style.setProperty('--ac',c.ac);R.style.setProperty('--fd',c.fd);R.style.setProperty('--t2',c.t2)}
 function rt(a){return Math.max(1,Math.round(a.corps.replace(/<[^>]+>/g,' ').split(/\s+/).length/200))}
 function fd(d){return new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}
 function pills(a){return a.cats.filter(function(s){return C[s]}).map(function(s){return'<span class="pl" style="color:'+C[s].ac+';border-color:'+C[s].ac+'">'+C[s].n+'</span>'}).join('')}
@@ -626,7 +632,12 @@ V.innerHTML=head()+'<main class="wr xw xe">'+xnav('a')+'<div id="ed">'
 var $=function(i){return document.getElementById(i)},bd=$('bd'),ti=$('ti'),sl=$('sl'),dt=$('dt'),xt=$('xt'),er=$('er2'),ms=$('ms'),pv=$('pv'),ed=$('ed'),xs=$('xs'),tb=$('tb');
 try{document.execCommand('defaultParagraphSeparator',false,'p');document.execCommand('styleWithCSS',false,false)}catch(e){}
 bd.innerHTML=xnorm(a.corps);
+(function(){var tw=tb.parentNode,vv=window.visualViewport,mq=window.matchMedia('(max-width:700px)');if(!vv)return;
+function pin(){if(!bd.isConnected){vv.removeEventListener('scroll',pin);vv.removeEventListener('resize',pin);return}tw.style.transform=mq.matches&&vv.offsetTop>0?'translateY('+vv.offsetTop+'px)':''}
+vv.addEventListener('scroll',pin);vv.addEventListener('resize',pin)})();
 function cats(){return Array.prototype.map.call(V.querySelectorAll('.xks input:checked'),function(x){return x.value})}
+function flc(){var c=cats()[0];R.style.setProperty('--fl',c&&C[c]?C[c].ac:'#F2F2F2')}
+V.querySelector('.xks').addEventListener('change',flc);flc();
 function html(){return xhtml(bd)}
 function form(){return{id:a.id,titre:ti.value,slug:sl.value,extrait:xt.value,cats:cats(),corps:html(),date:dt.value,statut:a.statut}}
 function stat(){var p=a.statut==='publie';ms.innerHTML='<span class="xb'+(p?' ok':'')+'">'+(p?'Publié':'Brouillon')+'</span>';$('sb').textContent=p?'Repasser en brouillon':'Enregistrer le brouillon';$('sp').textContent=p?'Enregistrer les modifications':'Publier'}
@@ -756,7 +767,7 @@ bd.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files&&
 bd.addEventListener('input',function(){fix()});
 /* aperçu, historique, enregistrement */
 var on=false;
-$('bp').onclick=function(){on=!on;ed.hidden=on;pv.hidden=!on;this.textContent=on?'Éditer':'Aperçu';if(on){var cs=cats();theme(cs[0]);var g=grad(cs.length?cs.map(function(s){return C[s].ac}):['#F2F2F2']);pv.innerHTML='<div class="ban">'+blobs(g)+'<div class="nz"></div><div class="fd"></div><h1 class="tt gt">'+ea(ti.value||'Titre')+'</h1></div><div style="margin:14px 0">'+(cs.length?pills({cats:cs}):'')+'</div><div id="som"></div><article class="cor"></article>';pv.querySelector('.cor').innerHTML=html();initCor();window.scrollTo(0,0)}else theme(null)};
+$('bp').onclick=function(){on=!on;ed.hidden=on;pv.hidden=!on;this.textContent=on?'Éditer':'Aperçu';if(on){var cs=cats();theme(cs[0]);var g=grad(cs.length?cs.map(function(s){return C[s].ac}):['#F2F2F2']);pv.innerHTML='<div class="ban">'+blobs(g)+'<div class="nz"></div><div class="fd"></div><h1 class="tt gt">'+ea(ti.value||'Titre')+'</h1></div><div style="margin:14px 0">'+(cs.length?pills({cats:cs}):'')+'</div><div id="som"></div><article class="cor"></article>';pv.querySelector('.cor').innerHTML=html();initCor();window.scrollTo(0,0)}else{theme(null);flc()}};
 $('hist').ontoggle=async function(){if(!this.open)return;var h=$('hv');if(!rem()||!a.id){h.textContent=rem()?'Enregistre d\'abord l\'article.':'Disponible avec Supabase.';return}h.textContent='Chargement…';try{var q=await sf(SB.url+'/rest/v1/articles_versions?article_id=eq.'+encodeURIComponent(a.id)+'&select=id,titre,corps,saved_at&order=saved_at.desc&limit=20',{headers:sbH()}),H=await q.json();h.innerHTML=H.length?H.map(function(v,i){return'<div class="xhv"><span>'+new Date(v.saved_at).toLocaleString('fr-FR')+' · '+ea(v.titre||'')+'</span><button type="button" class="bt sm" data-v="'+i+'">Restaurer</button></div>'}).join(''):'Aucune version précédente.';h.onclick=function(e){var b=e.target.closest('button'),i=b&&b.dataset.v;if(i===undefined||i===null)return;ti.value=H[i].titre;bd.innerHTML=xnorm(H[i].corps);sched();er.textContent='';ms.innerHTML='<span class="xhn">Version restaurée dans l\'éditeur. Enregistre pour la conserver.</span>'}}catch(e){h.textContent='Historique indisponible.'}};
 async function save(st){er.textContent='';var t=ti.value.trim(),cs=cats(),b=html();
 if(!t)return er.textContent='Ajoute un titre.';if(!cs.length)return er.textContent='Choisis au moins une catégorie.';
