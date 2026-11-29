@@ -318,6 +318,39 @@ html{scroll-padding-top:76px}
 .xit{padding:14px}
 .xac .bt{flex:1;text-align:center}
 }
+/* ===== Glossaire ===== */
+.gl{position:relative;cursor:help;border:.5px solid color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:4px;padding:0 .22em;margin:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gl:hover,.gl:focus-visible,.gl.o{background:color-mix(in srgb,var(--ac) 22%,transparent);outline:0}
+.gp{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(340px,82vw);background:#161618;border:.5px solid color-mix(in srgb,var(--ac) 60%,#ffffff33);border-radius:10px;padding:12px 14px;box-shadow:0 12px 30px #000a;text-align:left;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none;white-space:normal;color:var(--tx);cursor:default;filter:none}
+.gp::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.gp b{display:block;font:800 14px/1.3 var(--disp);color:var(--ac);margin:0 0 4px}
+.gp i{display:block;font-size:14px;line-height:1.6;font-style:normal;color:var(--tx);margin:0 0 8px}
+.gp a{font:12px var(--mono);color:var(--ac);text-decoration:none;border-bottom:.5px solid currentColor}
+.gl:hover .gp,.gl:focus .gp,.gl.o .gp{display:block}
+.gp.r{left:auto;right:0}
+.gp.u{top:auto;bottom:calc(100% + 8px)}.gp.u::before{top:auto;bottom:-10px}
+.wy .gl .gp{display:none!important}
+.gh1{margin-bottom:6px}
+.gaz{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px;position:sticky;top:0;background:var(--bg,#0b0b0c);padding:8px 0;z-index:5}
+.gaz a{font:600 12px var(--mono);color:var(--t2);border:.5px solid #ffffff26;border-radius:6px;padding:5px 9px;text-decoration:none}
+.gaz a:hover{color:var(--tx);border-color:#ffffff66}
+.gs{margin-top:22px;scroll-margin-top:60px}
+.gh{font:800 26px/1 var(--disp);color:var(--ac);margin:0 0 6px;border-bottom:.5px solid #ffffff1f;padding-bottom:8px}
+.gs dl{margin:0}.gi{padding:14px 10px;margin:0 -10px;border-radius:10px;border-bottom:.5px solid #ffffff10}
+.gi dt{font:700 17px/1.3 var(--disp);margin:0 0 4px}
+.gi dd{margin:0;color:var(--t2);line-height:1.7}
+.gi.hl{background:color-mix(in srgb,var(--ac) 14%,transparent);animation:glhl 2.4s ease-out forwards}
+@keyframes glhl{to{background:transparent}}
+.gal{font:800 13px var(--mono);color:var(--ac);margin:14px 0 2px;letter-spacing:.08em}
+.xcr .gsn{flex:1;min-width:0;color:var(--t2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xcr .xcn{flex:none;max-width:38%}
+.gdl{max-height:230px;overflow:auto;border:.5px solid #ffffff22;border-radius:10px;margin:10px 0 12px}
+.gdi{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:.5px solid #ffffff12;color:var(--tx);padding:10px 12px;cursor:pointer;font:inherit}
+.gdi:last-child{border-bottom:0}.gdi b{display:block;font-size:14px}.gdi span{display:block;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gdi:hover{background:#ffffff0d}.gdi.on{background:#ffffff1a;box-shadow:inset 3px 0 0 var(--ac)}
+.gdn summary{cursor:pointer;font:600 12px var(--mono);color:var(--t2);padding:6px 0}
+.gdn[open] summary{color:var(--tx)}
+@media(max-width:640px){.gp{position:fixed;left:12px!important;right:12px!important;top:auto!important;bottom:14px;width:auto}.gp::before{display:none}.xcr .xcn{max-width:46%}.xcr .gsn{display:none}}
 </style>
 </head>
 <body>
@@ -421,7 +454,7 @@ function rt(a){return Math.max(1,Math.round(a.corps.replace(/<[^>]+>/g,' ').spli
 function fd(d){return new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}
 function pills(a){return a.cats.filter(function(s){return C[s]}).map(function(s){return'<span class="pl" style="color:'+C[s].ac+';border-color:'+C[s].ac+'">'+C[s].n+'</span>'}).join('')}
 function card(a){var g=a.cats.map(function(s){return C[s].ac}),st=g.length>1?'linear-gradient(90deg,'+g.join(',')+')':g[0];return'<a class="cd" href="#/a/'+a.slug+'"><i style="background:'+st+'"></i><span class="mo" style="color:var(--t2)">'+fd(a.date)+' · '+rt(a)+' min</span><h3 class="tt">'+a.titre+'</h3><p>'+(a.extrait||'')+'</p>'+pills(a)+'</a>'}
-function head(){return'<header class="hd mo"><a href="#/" aria-label="Accueil, Blog d\'Ange" style="display:flex"><svg viewBox="6 60 305 210" height="26" width="38" style="color:var(--tx)" aria-hidden="true"><use href="#lgo"/></svg></a><span style="display:flex;gap:16px"><a href="#/recherche">Recherche</a><button id="al" aria-label="Mode de lecture allégé">Aa</button></span></header>'}
+function head(){return'<header class="hd mo"><a href="#/" aria-label="Accueil, Blog d\'Ange" style="display:flex"><svg viewBox="6 60 305 210" height="26" width="38" style="color:var(--tx)" aria-hidden="true"><use href="#lgo"/></svg></a><span style="display:flex;gap:16px"><a href="#/glossaire">Glossaire</a><a href="#/recherche">Recherche</a><button id="al" aria-label="Mode de lecture allégé">Aa</button></span></header>'}
 function bindAl(){var b=document.getElementById('al');if(b)b.onclick=function(){document.body.classList.toggle('al');try{localStorage.setItem('al',document.body.classList.contains('al')?'1':'')}catch(e){}}}
 function panel(d,i){var c=C[d],k=kids(d),cols=k.map(function(z){return C[z].ac}),sub=k.map(function(z){return C[z].n}).join(' · '),pol=d==='politique',bg=pol?'<div class="ht"></div><div class="nz"></div>':blobs(grad(cols.length?cols:[c.ac]))+'<div class="nz"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,#0B0B0C)"></div>';
 return'<a class="pn" href="#/'+d+'" style="background:'+c.fd+';border:.5px solid '+c.ac+'80">'+bg+'<span class="no mo">'+('0'+(i+1)).slice(-2)+'</span><span class="nm tt" style="color:'+(pol?c.ac:'#EDEDED')+'">'+ea(c.n)+'</span><span class="sb mo" style="color:'+c.t2+'">'+ea(sub)+'</span><span class="ar">↗</span></a>'}
@@ -479,7 +512,7 @@ s.onclick=function(){b.scrollIntoView({block:'center',behavior:'smooth'});on(tru
 s.onkeydown=function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();s.onclick()}};
 s.onmouseenter=function(){on(true)};s.onmouseleave=function(){on(false)};b.onmouseenter=function(){on(true)};b.onmouseleave=function(){on(false)}})}
 function initCor(el){var cor=el||document.querySelector('.cor');
-cor.querySelectorAll('.schema').forEach(schema);cor.querySelectorAll('.frise').forEach(frise);maths(cor);pass(cor);
+cor.querySelectorAll('.schema').forEach(schema);cor.querySelectorAll('.frise').forEach(frise);maths(cor);pass(cor);glPass(cor);
 cor.querySelectorAll('.tw').forEach(function(e){var c=document.createElement('div');c.className='tc';c.setAttribute('aria-hidden','true');while(e.firstChild)c.appendChild(e.firstChild);e.appendChild(c);e.insertAdjacentHTML('beforeend','<div class="vl"></div><div class="gr"></div><div class="lb">TW : '+(e.dataset.l||'contenu sensible')+'</div>');e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Contenu masqué : '+(e.dataset.l||'sensible')+'. Activer pour afficher.');e._i=+(e.dataset.i||8);e._r=false;dr(e,1);e.onclick=function(){tog(e)};e.onkeydown=function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();tog(e)}}});
 cor.querySelectorAll('.ty').forEach(function(e){var s=e.dataset.s,t=e.dataset.t,col=TC[s]||'#ccc',lab=t,po='';
 if(s==='mbti'&&MB[t])po=MB[t].split(' ').map(function(f,i){return'<div style="opacity:'+[1,.75,.55,.4][i]+'">'+(i+1)+' · '+f+'</div>'}).join('');
@@ -489,7 +522,7 @@ else po='<div>?</div>';
 e.style.color=col;e.style.borderColor=col;e.tabIndex=0;e.innerHTML=t+'<span class="po" style="color:#EDEDED;border-color:'+col+'66">'+po+'</span>';e.onclick=function(k){k.stopPropagation();var o=e.classList.contains('o');document.querySelectorAll('.ty.o').forEach(function(x){x.classList.remove('o')});if(!o)e.classList.add('o')}});
 var hs=cor.querySelectorAll('h2,h3,h4'),so=document.getElementById('som');
 notes(cor);if(hs.length>1&&so){so.className='som';so.innerHTML='<div class="mo" style="margin-bottom:4px;color:var(--ac)">SOMMAIRE</div>'+Array.prototype.map.call(hs,function(x,i){x.id='t'+i;return'<a data-t="t'+i+'" style="padding-left:'+(x.tagName[1]-2)*14+'px">'+x.textContent+'</a>'}).join('');so.onclick=function(k){var id=k.target.dataset&&k.target.dataset.t;if(id)document.getElementById(id).scrollIntoView()}}}
-document.addEventListener('click',function(){document.querySelectorAll('.ty.o').forEach(function(x){x.classList.remove('o')})});
+document.addEventListener('click',function(){document.querySelectorAll('.ty.o,.gl.o').forEach(function(x){x.classList.remove('o')})});
 var raf=0,pe=null;
 document.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;pe=e;if(raf)return;raf=requestAnimationFrame(function(){raf=0;document.querySelectorAll('.tw').forEach(function(w){if(w._r!==false)return;var r=w.getBoundingClientRect(),dx=Math.max(r.left-pe.clientX,0,pe.clientX-r.right),dy=Math.max(r.top-pe.clientY,0,pe.clientY-r.bottom);dr(w,Math.min(Math.sqrt(dx*dx+dy*dy)/140,1))})})});
 window.addEventListener('scroll',function(){var b=document.getElementById('pb'),d=document.documentElement,m=d.scrollHeight-innerHeight;b.style.width=document.querySelector('.cor')&&m>0?(scrollY/m*100)+'%':'0'});
@@ -578,7 +611,7 @@ var PRE=[['Or acide','#E3B505','#15120A','#B8A56A'],['Rose-rouge','#FF4D6D','#17
 var NEU=[['Noir et blanc','#F2F2F2','#121212','#9A9A9A'],['Gris-bleu','#B8C4CC','#0E1215','#7F8C94'],['Gris chaud','#CFC8BD','#131211','#8F8A82']];
 
 /* ---------- briques d'interface ---------- */
-function xnav(on){return'<nav class="xn" aria-label="Espace auteur">'+[['','Articles','a'],['/categories','Catégories','c'],['/securite','Sécurité','s']].map(function(t){return'<a href="#/admin'+t[0]+'"'+(t[2]===on?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>'}).join('')+'<span class="sp"></span><a href="#/">Voir le site ↗</a>'+(rem()&&AU.tok?'<button type="button" id="lo" class="xlo">Se déconnecter</button>':'')+'</nav>'}
+function xnav(on){return'<nav class="xn" aria-label="Espace auteur">'+[['','Articles','a'],['/categories','Catégories','c'],['/glossaire','Glossaire','g'],['/securite','Sécurité','s']].map(function(t){return'<a href="#/admin'+t[0]+'"'+(t[2]===on?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>'}).join('')+'<span class="sp"></span><a href="#/">Voir le site ↗</a>'+(rem()&&AU.tok?'<button type="button" id="lo" class="xlo">Se déconnecter</button>':'')+'</nav>'}
 function xbind(){bindAl();var lo=document.getElementById('lo');if(lo)lo.onclick=logout}
 function xpage(on,title,sub,body,cls){V.innerHTML=head()+'<main class="wr xw '+(cls||'')+'">'+xnav(on)+'<h1 class="xh">'+title+'</h1>'+(sub?'<p class="xs">'+sub+'</p>':'')+body+'</main>';xbind()}
 function mdl(t,node,ok,chk,wide){return new Promise(function(res){var o=document.createElement('div');o.className='xo';
@@ -634,9 +667,9 @@ document.getElementById('ex').onclick=async function(){var d=await ST.all(),b=ne
 
 /* ---------- éditeur visuel ---------- */
 var BLOCKS=/^(P|H[1-6]|UL|OL|BLOCKQUOTE|HR|TABLE|DIV|ASIDE|FIGURE|PRE|IFRAME)$/;
-var KIND=[['a[href]','Lien'],['table','Tableau'],['.schema','Schéma de profils'],['.frise','Frise chronologique'],['.math','Formule'],['.ty','Pastille de type'],['.fn','Note de bas de page'],['.yw','Vidéo YouTube'],['img','Image'],['.tw','Texte flouté']];
-var ACT={'a[href]':['edit','unl'],table:['ar','ac','dr','dc','del'],'.schema':['edit','del'],'.frise':['edit','del'],'.math':['edit','del'],'.ty':['edit','del'],'.fn':['edit','del'],'.yw':['del'],img:['edit','del'],'.tw':['edit','unw']};
-var ALB={edit:'Modifier',del:'Supprimer',unw:'Retirer le flou',ar:'＋ Ligne',ac:'＋ Colonne',dr:'− Ligne',dc:'− Colonne',unl:'Retirer le lien'};
+var KIND=[['a[href]','Lien'],['table','Tableau'],['.schema','Schéma de profils'],['.frise','Frise chronologique'],['.math','Formule'],['.ty','Pastille de type'],['.fn','Note de bas de page'],['.yw','Vidéo YouTube'],['img','Image'],['.tw','Texte flouté'],['.gl','Terme du glossaire']];
+var ACT={'a[href]':['edit','unl'],table:['ar','ac','dr','dc','del'],'.schema':['edit','del'],'.frise':['edit','del'],'.math':['edit','del'],'.ty':['edit','del'],'.fn':['edit','del'],'.yw':['del'],img:['edit','del'],'.tw':['edit','unw'],'.gl':['edit','ung']};
+var ALB={edit:'Modifier',del:'Supprimer',unw:'Retirer le flou',ar:'＋ Ligne',ac:'＋ Colonne',dr:'− Ligne',dc:'− Colonne',unl:'Retirer le lien',ung:'Retirer le lien' };
 function xlab(e){try{var j=JSON.parse(e.getAttribute('data-json')||'{}');if(e.classList.contains('schema'))e.setAttribute('data-n',(j.profils||[]).map(function(p){return p.nom}).join(', '));else{var n=(j.ev||[]).length;e.setAttribute('data-n',n+' événement'+(n>1?'s':''))}}catch(x){}}
 function xprep(root){root.querySelectorAll('.schema,.frise').forEach(xlab);root.querySelectorAll('.schema,.frise,.math,.ty,.fn,.yw').forEach(function(e){e.setAttribute('contenteditable','false')});
 root.querySelectorAll('iframe').forEach(function(f){if(!f.closest('.yw')){var w=document.createElement('div');w.className='yw';w.setAttribute('contenteditable','false');f.replaceWith(w);w.appendChild(f)}})}
@@ -658,7 +691,7 @@ c.querySelectorAll('[class=""]').forEach(function(e){e.removeAttribute('class')}
 Array.prototype.slice.call(c.querySelectorAll('div:not([class])')).forEach(function(e){var p=document.createElement('p');while(e.firstChild)p.appendChild(e.firstChild);e.replaceWith(p)});
 Array.prototype.slice.call(c.children).forEach(function(p){if(p.tagName==='P'&&!p.textContent.replace(/[​\s]/g,'')&&!p.querySelector('img,iframe,.ty,.fn,.math'))p.remove()});
 return c.innerHTML.replace(/​/g,'')}
-async function aEditor(id){theme(null);if(rem()&&!AU.tok)return aLogin();
+async function aEditor(id){theme(null);if(rem()&&!AU.tok)return aLogin();await loadGloss();
 var a=id&&id!=='new'?await ST.get(id):null;
 if(!a)a={titre:'',slug:'',extrait:'',cats:[],corps:'',statut:'brouillon',date:new Date().toISOString().slice(0,10)};
 var dk='ange_draft_'+(a.id||'new');
@@ -668,7 +701,7 @@ var DL=AX.map(function(x,i){return'<datalist id="dl'+i+'">'+x[2].map(function(v)
 var TY='<optgroup label="MBTI">'+Object.keys(MB).map(function(k){return'<option value="mbti:'+k+'">'+k+'</option>'}).join('')+'</optgroup><optgroup label="Socionique">'+Object.keys(SO).map(function(k){return'<option value="socio:'+k+'">'+k+'</option>'}).join('')+'</optgroup><optgroup label="Ennéagramme">';
 for(var n=1;n<=9;n++)[-1,1].forEach(function(d){var w=((n-1+d+9)%9)+1;TY+='<option value="enn:'+n+'w'+w+'">'+n+'w'+w+'</option>'});TY+='</optgroup>';
 var CO=Object.keys(C).filter(function(k){return k!=='politique'&&k!=='typologie'&&k!=='convergence'}).map(function(k){return'<option value="'+k+'">'+ea(C[k].n)+'</option>'}).join('');
-var INS=[['im','Image'],['yt','Vidéo YouTube'],['ta','Tableau'],['ma','Formule mathématique'],['fn','Note de bas de page'],['tw','Texte flouté (TW)'],['pa','Bloc relié à un passage'],['ty','Pastille de type (MBTI, ennéagramme…)'],['sc','Schéma de profils'],['fr','Frise chronologique'],['hr','Ligne de séparation']];
+var INS=[['im','Image'],['yt','Vidéo YouTube'],['ta','Tableau'],['ma','Formule mathématique'],['fn','Note de bas de page'],['tw','Texte flouté (TW)'],['pa','Bloc relié à un passage'],['gl','Lien vers le glossaire'],['ty','Pastille de type (MBTI, ennéagramme…)'],['sc','Schéma de profils'],['fr','Frise chronologique'],['hr','Ligne de séparation']];
 V.innerHTML=head()+'<main class="wr xw xe">'+xnav('a')+'<div id="ed">'
 +'<div class="xc xmeta"><label class="xl" for="ti" style="margin-top:0">Titre</label><input id="ti" class="xti" placeholder="Titre de l\'article" value="'+ea(a.titre)+'">'
 +'<div class="xg2"><div><label class="xl" for="sl">Adresse</label><div class="xpre"><span>#/a/</span><input id="sl" placeholder="adresse-de-l-article" value="'+ea(a.slug||'')+'"></div></div><div><label class="xl" for="dt">Date</label><input id="dt" type="date" value="'+(a.date||'')+'"></div></div>'
@@ -732,7 +765,7 @@ bd.addEventListener('click',function(e){ck=Date.now();var k=kindOf(e.target);if(
 xs.onmousedown=function(e){e.preventDefault()};
 xs.onclick=async function(e){var b=e.target.closest('button');if(!b||!cur)return;var k=b.dataset.k,t=xs.dataset.t,el=cur;
 if(k==='del'){if(t==='table'&&!await cfm('Supprimer ce tableau ?','Supprimer'))return;el.remove();showBar(null);fix();sched();return}
-if(k==='unw'){while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.remove();showBar(null);sched();return}
+if(k==='unw'||k==='ung'){while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.remove();showBar(null);sched();return}
 if(k==='unl'){var s=getSelection();var r=document.createRange();r.selectNodeContents(el);s.removeAllRanges();s.addRange(r);document.execCommand('unlink');showBar(null);sched();return}
 if(t==='table'&&cell){var tr=cell.parentNode,rows=el.rows,i=cell.cellIndex;
 if(k==='ar'){var n=tr.cloneNode(true);Array.prototype.forEach.call(n.cells,function(c){c.innerHTML='<br>'});tr.parentNode.insertBefore(n,tr.nextSibling)}
@@ -746,6 +779,7 @@ if(t==='.math'){r=await ask('Modifier la formule',[{k:'m',l:'Formule en LaTeX',t
 else if(t==='.fn'){r=await ask('Modifier la note',[{k:'t',l:'Texte de la note',t:'area',v:el.getAttribute('data-t'),req:1}],'Enregistrer');if(r)el.setAttribute('data-t',r.t)}
 else if(t==='.ty'){r=await tyDlg(el);if(r){el.setAttribute('data-s',r[0]);el.setAttribute('data-t',r[1])}}
 else if(t==='img'){r=await ask('Texte alternatif',[{k:'a',l:'Décris l\'image en une phrase',t:'area',v:el.getAttribute('alt'),req:1,h:'Lu par les lecteurs d\'écran. Obligatoire.'}],'Enregistrer');if(r)el.setAttribute('alt',r.a)}
+else if(t==='.gl'){r=await glDlg(el);if(r)el.setAttribute('data-g',r)}
 else if(t==='.tw'){r=await ask('Texte flouté',[{k:'l',l:'Nature du contenu',v:el.getAttribute('data-l'),req:1},{k:'i',l:'Intensité du flou',t:'select',v:el.getAttribute('data-i')||'8',o:[['4','Léger'],['8','Moyen'],['14','Fort']]}],'Enregistrer');if(r){el.setAttribute('data-l',r.l);el.setAttribute('data-i',r.i)}}
 else if(t==='a[href]'){r=await ask('Modifier le lien',[{k:'u',l:'Adresse',v:el.getAttribute('href'),req:1,chk:lnkOk}],'Enregistrer');if(r){el.setAttribute('href',r.u);if(r.u[0]==='#'){el.removeAttribute('target');el.removeAttribute('rel')}else{el.setAttribute('target','_blank');el.setAttribute('rel','noopener noreferrer')}}}
 else if(t==='.schema'){r=await schemaDlg(el);if(r){el.setAttribute('data-json',JSON.stringify(r));xlab(el)}}
@@ -777,6 +811,7 @@ if(v==='ta'){r=await ask('Tableau',[{k:'c',l:'Colonnes',t:'number',v:3,req:1,chk
 if(v==='ma'){r=await ask('Formule mathématique',[{k:'m',l:'Formule en LaTeX',t:'area',p:'E = mc^2',req:1,h:'Elle s\'affichera mise en forme sur le site publié.'},{k:'b',l:'Sur sa propre ligne, centrée',t:'check',v:true}],'Insérer');if(!r)return;return(r.b?insB:insH)(r.b?'<div class="math" data-d="1" data-m="'+ea(r.m)+'" contenteditable="false"></div>':'<span class="math" data-m="'+ea(r.m)+'" contenteditable="false"></span>​')}
 if(v==='fn'){r=await ask('Note de bas de page',[{k:'t',l:'Texte de la note',t:'area',req:1}],'Insérer');if(!r)return;return insH('<sup class="fn" data-t="'+ea(r.t)+'" contenteditable="false"></sup>​')}
 if(v==='tw'){r=await ask('Texte flouté (TW)',[{k:'l',l:'Nature du contenu',v:'violences',req:1,h:'S\'applique au paragraphe où se trouve le curseur.'},{k:'i',l:'Intensité du flou',t:'select',v:'8',o:[['4','Léger'],['8','Moyen'],['14','Fort']]}],'Appliquer');if(!r)return;var t=top();if(!t)return;if(t.matches('.tw')){t.setAttribute('data-l',r.l);t.setAttribute('data-i',r.i)}else{var w=document.createElement('div');w.className='tw';w.setAttribute('data-l',r.l);w.setAttribute('data-i',r.i);t.replaceWith(w);w.appendChild(t)}fix();return sched()}
+if(v==='gl'){restore();var s0=getSelection();if(s0.isCollapsed||!s0.rangeCount)return void(er.textContent='Sélectionne d\'abord le mot à relier, puis choisis « Lien vers le glossaire ».');er.textContent='';var gs=await glDlg();if(!gs)return;restore();var s1=getSelection(),sp1=document.createElement('span');sp1.className='gl';sp1.setAttribute('data-g',gs);try{s1.getRangeAt(0).surroundContents(sp1)}catch(x){return void(er.textContent='Le mot doit se trouver dans un seul paragraphe.')}fix();return sched()}
 if(v==='pa'){restore();var s=getSelection();if(s.isCollapsed||!s.rangeCount)return void(er.textContent='Sélectionne d\'abord le passage à annoter, puis choisis « Bloc relié à un passage ».');
 r=await ask('Bloc relié à un passage',[{k:'ty',l:'Type de bloc',t:'select',v:'info',o:BLK.map(function(b){return[b[0],b[1]]})},{k:'tx',l:'Texte du bloc',t:'area',req:1}],'Insérer');if(!r)return;restore();s=getSelection();var rr=s.getRangeAt(0),bid='b'+Date.now().toString(36),sp=document.createElement('span');sp.className='pas';sp.setAttribute('data-b',bid);
 try{rr.surroundContents(sp)}catch(x){return void(er.textContent='Le passage doit se trouver dans un seul paragraphe.')}
@@ -834,7 +869,7 @@ catch(e){er.textContent='Enregistrement impossible : '+e.message}}
 $('sb').onclick=function(){save('brouillon')};$('sp').onclick=function(){save('publie')};
 V.querySelector('main').addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save(a.statut==='publie'?'publie':'brouillon')}});
 sched();clearTimeout(tm)}
-function adm(p){var f=p[1]==='edit'?function(){return aEditor(p[2])}:p[1]==='categories'?aCats:p[1]==='securite'?aSec:aDash;Promise.resolve().then(f).catch(function(e){V.innerHTML=head()+'<main class="wr xw"><div class="xc xer" role="alert">Erreur : '+ea(e.message)+'</div></main>'})}
+function adm(p){var f=p[1]==='edit'?function(){return aEditor(p[2])}:p[1]==='categories'?aCats:p[1]==='glossaire'?aGlos:p[1]==='securite'?aSec:aDash;Promise.resolve().then(f).catch(function(e){V.innerHTML=head()+'<main class="wr xw"><div class="xc xer" role="alert">Erreur : '+ea(e.message)+'</div></main>'})}
 
 /* ---------- sécurité ---------- */
 async function aSec(){theme(null);if(!rem())return void xpage('s','Sécurité','','<div class="xc"><p>La double authentification est disponible avec Supabase.</p></div>');if(!AU.tok)return aLogin();
@@ -860,9 +895,55 @@ else if(d.x){if(!await cfm('Supprimer « '+C[d.x].n+' » ? Les articles qui l\'u
 g('cc').onclick=reset;
 g('cs').onclick=async function(){var er=g('ce');er.textContent='';var nom=g('cn').value.trim(),par=g('cp').value,P=pals()[sel];if(!nom)return er.textContent='Ajoute un nom.';if(!P)return er.textContent='Choisis une palette.';var sl=cur||slg(nom);if(!sl)return er.textContent='Nom invalide.';if(!cur&&C[sl])return er.textContent='Cette catégorie existe déjà.';
 try{await CS.save({slug:sl,nom:nom,parent:cur?(C[cur].d?'':PAR[cur]):par,ac:P[1],fd:P[2],t2:P[3],ordre:Date.now()});await loadCats();reset();drawL();load()}catch(x){er.textContent='Enregistrement impossible : '+x.message}}}
+/* ===== Glossaire ===== */
+var GL={},GLL=[];
+var GS={
+all:async function(){if(rem()){var r=await fetch(SB.url+'/rest/v1/glossaire?select=*&order=terme',{headers:{apikey:SB.key}});return r.ok?r.json():[]}try{return JSON.parse(localStorage.getItem('ange_gloss')||'[]')}catch(e){return[]}},
+save:async function(g){g.maj=new Date().toISOString();if(rem()){var r=await sf(SB.url+'/rest/v1/glossaire',{method:'POST',headers:sbH({Prefer:'resolution=merge-duplicates'}),body:JSON.stringify(g)});if(!r.ok)throw new Error(await r.text())}else{var L=(await GS.all()).filter(function(x){return x.slug!==g.slug});L.push(g);localStorage.setItem('ange_gloss',JSON.stringify(L))}},
+del:async function(sl){if(rem()){var r=await sf(SB.url+'/rest/v1/glossaire?slug=eq.'+encodeURIComponent(sl),{method:'DELETE',headers:sbH()});if(!r.ok)throw new Error(await r.text())}else localStorage.setItem('ange_gloss',JSON.stringify((await GS.all()).filter(function(x){return x.slug!==sl})))}};
+function glNorm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function glLet(t){var c=glNorm(t).charAt(0).toUpperCase();return/[A-Z]/.test(c)?c:'#'}
+async function loadGloss(){var L=[];try{L=await GS.all()}catch(e){}GL={};L.forEach(function(g){GL[g.slug]={t:g.terme,d:g.def}});GLL=L.slice().sort(function(a,b){return glNorm(a.terme).localeCompare(glNorm(b.terme))})}
+function glPass(cor){cor.querySelectorAll('.gl').forEach(function(e){var g=GL[e.getAttribute('data-g')];
+if(!g){while(e.firstChild)e.parentNode.insertBefore(e.firstChild,e);e.remove();return}
+var d=g.d.length>260?g.d.slice(0,257).replace(/\s+\S*$/,'')+'…':g.d;
+e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Définition de '+g.t+'. Activer pour afficher.');
+e.insertAdjacentHTML('beforeend','<span class="gp" role="tooltip"><b>'+ea(g.t)+'</b><i>'+ea(d)+'</i><a href="#/glossaire/'+e.getAttribute('data-g')+'">Voir au glossaire →</a></span>');
+function pos(){var p=e.querySelector('.gp');if(!p)return;p.classList.remove('r','u');var r=p.getBoundingClientRect();if(r.right>innerWidth-8)p.classList.add('r');var b=e.getBoundingClientRect();if(r.bottom>innerHeight-8&&b.top>r.height+24)p.classList.add('u')}
+function shut(){document.querySelectorAll('.gl.o').forEach(function(z){z.classList.remove('o')})}
+e.addEventListener('mouseenter',pos);e.addEventListener('focus',pos);
+e.addEventListener('click',function(k){if(k.target.closest('a'))return;k.stopPropagation();var o=e.classList.contains('o');shut();if(!o){e.classList.add('o');pos()}});
+e.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}else if(k.key==='Escape'){shut()}})})}
+function glos(sl){theme(null);V.innerHTML=head()+'<main class="wr"><h1 class="xh gh1">Glossaire</h1><input id="gq" type="search" placeholder="Rechercher un terme" aria-label="Rechercher dans le glossaire" autocomplete="off"><nav class="gaz" id="gaz" aria-label="Index alphabétique"></nav><div id="gls"></div></main>';bindAl();
+var q=document.getElementById('gq'),gl=document.getElementById('gls'),az=document.getElementById('gaz');
+function draw(){var k=glNorm(q.value.trim()),L=GLL.filter(function(g){return!k||glNorm(g.terme).indexOf(k)>-1||glNorm(g.def).indexOf(k)>-1}),by={};
+L.forEach(function(g){var l=glLet(g.terme);(by[l]=by[l]||[]).push(g)});var ls=Object.keys(by).sort(function(a,b){return a==='#'?1:b==='#'?-1:a<b?-1:1});
+az.innerHTML=ls.map(function(l){return'<a href="#/glossaire" data-l="'+l+'">'+l+'</a>'}).join('');
+gl.innerHTML=!GLL.length?'<p class="mo" style="color:var(--t2);margin-top:24px">Le glossaire est vide pour le moment.</p>':!L.length?'<p class="mo" style="color:var(--t2);margin-top:24px">Aucun terme ne correspond.</p>':ls.map(function(l){return'<section class="gs" id="gl-'+l+'"><h2 class="gh">'+l+'</h2><dl>'+by[l].map(function(g){return'<div class="gi" id="g-'+g.slug+'"><dt>'+ea(g.terme)+'</dt><dd>'+ea(g.def).replace(/\n/g,'<br>')+'</dd></div>'}).join('')+'</dl></section>'}).join('')}
+q.oninput=draw;az.onclick=function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var s=document.getElementById('gl-'+a.dataset.l);if(s)s.scrollIntoView({behavior:'smooth',block:'start'})};
+draw();if(sl){var t=document.getElementById('g-'+sl);if(t){t.classList.add('hl');setTimeout(function(){t.scrollIntoView({block:'center'})},60)}}}
+async function aGlos(){theme(null);if(rem()&&!AU.tok)return aLogin();await loadGloss();var g=function(i){return document.getElementById(i)},cur=null;
+xpage('g','Glossaire','Chaque terme défini ici peut être lié depuis un article : le mot affichera sa définition au survol.','<div class="xc"><input id="gsq" type="search" placeholder="Rechercher un terme" aria-label="Rechercher un terme" style="margin-top:0"><div id="gal" class="xcl" style="margin-top:10px"></div></div><div class="xc" id="gf"><h2 class="xh2" id="gft">Nouveau terme</h2><label class="xl" for="gt">Terme</label><input id="gt" style="margin:0"><label class="xl" for="gdf">Définition</label><textarea id="gdf" rows="4" style="min-height:120px"></textarea><div id="gce" class="xer" role="alert"></div><div class="xrow"><button class="bt pr" id="gs">Enregistrer</button><button class="bt" id="gc">Annuler</button></div></div>');
+function draw(){var k=glNorm(g('gsq').value.trim()),L=GLL.filter(function(z){return!k||glNorm(z.terme).indexOf(k)>-1||glNorm(z.def).indexOf(k)>-1}),last='';
+g('gal').innerHTML=L.length?L.map(function(z){var l=glLet(z.terme),h=l!==last?'<div class="gal">'+l+'</div>':'';last=l;return h+'<div class="xcr"><span class="xcn">'+ea(z.terme)+'</span><span class="gsn">'+ea(z.def)+'</span><button class="bt sm" data-e="'+z.slug+'">Modifier</button><button class="bt sm dg" data-x="'+z.slug+'">Supprimer</button></div>'}).join(''):'<p class="xhn">'+(GLL.length?'Aucun terme ne correspond.':'Aucun terme pour le moment.')+'</p>'}
+function reset(){cur=null;g('gt').value='';g('gdf').value='';g('gft').textContent='Nouveau terme';g('gce').textContent=''}
+draw();g('gsq').oninput=draw;g('gc').onclick=reset;
+g('gal').onclick=async function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+if(d.e){var z=GLL.filter(function(y){return y.slug===d.e})[0];if(!z)return;cur=z.slug;g('gt').value=z.terme;g('gdf').value=z.def;g('gft').textContent='Modifier « '+z.terme+' »';g('gce').textContent='';g('gf').scrollIntoView({behavior:'smooth'})}
+else if(d.x){var y=GLL.filter(function(w){return w.slug===d.x})[0];if(!await cfm('Supprimer « '+(y?y.terme:d.x)+' » ? Les mots liés dans les articles redeviendront du texte simple.','Supprimer'))return;try{await GS.del(d.x);await loadGloss();if(cur===d.x)reset();draw()}catch(x2){g('gce').textContent='Suppression impossible : '+x2.message}}};
+g('gs').onclick=async function(){var er=g('gce');er.textContent='';var t=g('gt').value.trim(),d=g('gdf').value.trim();if(!t)return er.textContent='Ajoute un terme.';if(!d)return er.textContent='Ajoute une définition.';var sl=cur||slg(t);if(!sl)return er.textContent='Terme invalide.';if(!cur&&GL[sl])return er.textContent='Ce terme existe déjà.';
+try{await GS.save({slug:sl,terme:t,def:d});await loadGloss();reset();draw()}catch(x2){er.textContent='Enregistrement impossible : '+x2.message}}}
+async function glDlg(el){var n=document.createElement('div');n.className='xf';var sel=el?el.getAttribute('data-g'):'';
+n.innerHTML='<label class="xl" for="gdq">Rechercher un terme</label><input id="gdq" type="search" autocomplete="off" style="margin:0"><div id="gdl" class="gdl" role="listbox" aria-label="Termes du glossaire"></div><details id="gdn" class="gdn"><summary>＋ Créer un nouveau terme</summary><label class="xl" for="gdt">Terme</label><input id="gdt" style="margin:0"><label class="xl" for="gdd">Définition</label><textarea id="gdd" rows="3" style="min-height:90px"></textarea></details>';
+function lst(){var k=glNorm(n.querySelector('#gdq').value.trim()),L=GLL.filter(function(z){return!k||glNorm(z.terme).indexOf(k)>-1});n.querySelector('#gdl').innerHTML=L.length?L.map(function(z){return'<button type="button" role="option" class="gdi'+(z.slug===sel?' on':'')+'" aria-selected="'+(z.slug===sel)+'" data-s="'+z.slug+'"><b>'+ea(z.terme)+'</b><span>'+ea(z.def)+'</span></button>'}).join(''):'<p class="xhn">'+(GLL.length?'Aucun terme ne correspond.':'Le glossaire est vide : crée un premier terme ci-dessous.')+'</p>'}
+lst();n.querySelector('#gdq').oninput=lst;n.querySelector('#gdl').onclick=function(e){var b=e.target.closest('button');if(!b)return;sel=b.dataset.s;n.querySelector('#gdn').open=false;lst()};
+if(!GLL.length)n.querySelector('#gdn').open=true;
+var ok=await mdl(el?'Changer le terme lié':'Lier au glossaire',n,'Valider',function(){var nw=n.querySelector('#gdn').open&&(n.querySelector('#gdt').value.trim()||n.querySelector('#gdd').value.trim());if(nw){var t=n.querySelector('#gdt').value.trim(),d=n.querySelector('#gdd').value.trim();if(!t)return'Renseigne : Terme.';if(!d)return'Renseigne : Définition.';var s=slg(t);if(!s)return'Terme invalide.';if(GL[s])return'Ce terme existe déjà : sélectionne-le dans la liste.';return''}return sel?'':'Choisis un terme dans la liste ou crée-en un.'},true);
+if(!ok)return null;var t2=n.querySelector('#gdt').value.trim(),d2=n.querySelector('#gdd').value.trim();
+if(n.querySelector('#gdn').open&&t2&&d2){var s2=slg(t2);try{await GS.save({slug:s2,terme:t2,def:d2});await loadGloss()}catch(x2){return null}return s2}return sel}
 function route(){var p=(location.hash.slice(1)||'/').split('/').filter(Boolean);window.scrollTo(0,0);
-if(!p.length)home();else if(p[0]==='a')article(p[1]);else if(p[0]==='c')list(p[1]);else if(p[0]==='atelier')admin(p[1]);else if(p[0]==='recherche')search();else if(p[0]==='admin')adm(p);else if(C[p[0]])list(p[0]);else home()}
-async function load(){await loadCats();await load0();A.forEach(function(a){a.cats=(a.cats||[]).filter(function(z){return C[z]})})}
+if(!p.length)home();else if(p[0]==='a')article(p[1]);else if(p[0]==='c')list(p[1]);else if(p[0]==='atelier')admin(p[1]);else if(p[0]==='recherche')search();else if(p[0]==='glossaire')glos(p[1]);else if(p[0]==='admin')adm(p);else if(C[p[0]])list(p[0]);else home()}
+async function load(){await loadCats();await load0();await loadGloss();A.forEach(function(a){a.cats=(a.cats||[]).filter(function(z){return C[z]})})}
 async function load0(){if(SB.url&&SB.key){try{var r=await fetch(SB.url+'/rest/v1/articles?statut=eq.publie&select=*&order=date.desc',{headers:{apikey:SB.key}});if(r.ok){A=await r.json();return}}catch(e){}}A=DEMO.concat(loc().filter(function(a){return a.statut==='publie'}))}
 try{if(localStorage.getItem('al'))document.body.classList.add('al')}catch(e){}
 window.addEventListener('hashchange',route);
